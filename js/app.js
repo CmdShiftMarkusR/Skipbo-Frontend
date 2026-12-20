@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://localhost:8080"
+const API_BASE_URL = window.location.hostname === "localhost"
+    ? "http://localhost:8080"
+    : "https://skipbo.onrender.com/"
 
 let authorizationHeader = null;
 let gameCode = null;
@@ -357,7 +359,7 @@ export async function startNewGame() {
             const errorText = await response.text();
 
             console.error("Backend response:", response.status, errorText);
-            
+
             throw new Error("Could not start a new game.");
         }
 
