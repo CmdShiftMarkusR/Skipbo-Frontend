@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="57mm" height="89mm" viewBox="0 0 570 890" role="img" aria-labelledby="title desc">
+  <title id="title">Skip-Bo Karte 3</title>
+  <desc id="desc">Helle Spielkarte mit großer dunkelblauer Drei, schwarzen Eckziffern und dunkelblauen Dreiecken.</desc>
+  <rect x="1" y="1" width="568" height="888" rx="33" fill="#faf9f7" stroke="#d5d2ce" stroke-width="2"/>
+  <g fill="#202064">
+    <path d="M378 38 H544 V290 Z"/>
+    <path d="M192 852 H26 V600 Z"/>
+    <path id="three" transform="translate(254 446) scale(1.15) translate(-254 -446)" d="M207 312 L354 312 L281 402 C327 406 356 437 356 482 C356 540 310 580 247 580 C209 580 176 568 151 547 L180 500 C197 516 218 525 241 525 C270 525 288 510 288 487 C288 462 268 448 237 448 C226 448 215 450 203 455 L190 433 L257 355 H207 Z"/>
+  </g>
+  <g fill="#151515">
+    <path id="corner-three" d="M48 54 C59 42 73 36 90 36 C113 36 128 49 128 68 C128 81 121 90 109 95 C124 100 132 110 132 125 C132 146 114 160 87 160 C69 160 53 153 42 142 L57 123 C66 132 76 137 87 137 C99 137 106 131 106 122 C106 112 97 107 82 107 H71 V86 H81 C94 86 102 81 102 72 C102 64 95 59 85 59 C76 59 67 63 60 71 Z"/>
+    <use href="#corner-three" transform="rotate(180 285 445)"/>
+  </g>
+</svg>

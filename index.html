@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Skip-Bo Game</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #102b24;
+            color: #fff8e7;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /*--------------------LOGIN-SCREEN----------------*/
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: min(400px, 100%);
+            padding: 40px;
+            text-align: center;
+            background: #091d18;
+            border: 1px solid #b99a52;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-title {
+            margin: 0 0 10px;
+            color: #e6c778;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        .login-description {
+            margin-bottom: 25px;
+            color: #b8c9be;
+            font-size: 14px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #b99a52;
+            border-radius: 7px;
+            background: #102b24;
+            color: #fff8e7;
+            font-size: 16px;
+        }
+
+        .login-input:focus {
+            outline: 2px solid #e6c778;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            margin-botton: 15px;
+            border: none;
+            border-radius: 25px;
+            background: #e6c778;
+            color: #17392a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #f5dfa0;
+        }
+
+        .login-error {
+            color: #ffaaaa;
+            font-size: 14px;
+        }
+
+        /*--------------------GAME-SCREEN----------------*/
+        html, body {
+            height: 100%;
+        }
+
+        #game-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .game-header {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 28px;
+            background: #091d18;
+            border-bottom: 1px solid #b99a52;
+        }
+
+        .game-title {
+            margin: 0;
+            color: #e6c778;
+            font-family: Georgia, serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .game-subtitle {
+            margin: 5px 0 0;
+            color: #b8c9be;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .game-status {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffff;
+            font-weight: 600;
+        }
+
+        .game-over-banner {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: rgba(230, 199, 120, 0.25);
+            border: 1px solid #e6c778;
+            color: #e6c778;
+            font-weight: 700;
+        }
+
+        .game-table {
+            width: 85%;
+            flex: 1;
+            min-height: 0;
+            margin: 14px auto;
+            padding: 14px 24px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            overflow-y: auto;
+            background: radial-gradient(ellipse at center, #26714d 0%, #14563a 60%, #10432f 100%);
+            border: 5px solid #73552e;
+            border-radius: 40px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25),
+            0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .player-area {
+            text-align: center;
+        }
+
+        .hand-row {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .pile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pile-label {
+            color: #e5d8b6;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .pile img {
+            width: 76px;
+            height: auto;
+            border-radius: 7px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .pile-count {
+            color: #c6d9cb;
+            font-size: 12px;
+        }
+
+        .pile.small img {
+            width: 44px;
+        }
+
+        #own-discard-piles .pile img,
+        #opponent-discard-piles .pile img {
+            width: 56px;
+        }
+
+        .pile.small {
+            width: auto;
+            min-width: 48px;
+            gap: 6px;
+        }
+
+        .pile.small .pile-label {
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .pile.clickable img {
+            cursor: pointer;
+        }
+
+        .pile.selected img {
+            outline: 3px solid #e6c778;
+            outline-offset: 2px;
+        }
+
+        .pile.drag-over img {
+            outline: 3px dashed #e6c778;
+            outline-offset: 2px;
+        }
+
+        #play-button {
+            background-color: #3f7d45;
+            border: 1px solid #5b9b61;
+            color: white
+        }
+
+        #play-button:hover {
+            background-color: #519653;
+        }
+
+        #discard-button {
+            background-color: #963f56;
+            border: 1px solid #b85b62;
+            color: white;
+        }
+
+        #discard-button:hover {
+            background-color: #b34d55;
+        }
+
+        .card-hand {
+            --card-width: 70px;
+            position: absolute;
+            inset: 0;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        .card-hand img {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+
+            width: var(--card-width);
+            height: auto;
+
+            transform-origin: center bottom;
+            pointer-events: auto;
+            cursor: pointer;
+
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease,
+            box-shadow 0.2s ease;
+        }
+
+        .card-hand img:first-child {
+            margin-left: 0;
+        }
+
+        .card-hand img:hover {
+            filter: brightness(0.8);
+            z-index: 20;
+        }
+
+        .card-hand img.selected {
+            box-shadow: 0 0 0 2px #ff6a00;
+        }
+
+        .card-hand img.dragging {
+            opacity: 0.5;
+            cursor: grabbing
+        }
+
+        .hand-area {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            min-height: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .table-middle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 0 0 auto;
+            padding: 6px 0;
+        }
+
+        .build-piles-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .build-piles {
+            display: contents;
+        }
+
+        .build-piles > .pile:nth-child(1) {
+            order: 1;
+        }
+
+        .build-piles > .pile:nth-child(2) {
+            order: 2;
+        }
+
+        .build-piles > .pile:nth-child(3) {
+            order: 4;
+        }
+
+        .build-piles > .pile:nth-child(4) {
+            order: 5;
+        }
+
+        .center-draw-pile {
+            order: 3;
+        }
+
+        .pile-section {
+            width: fit-content;
+            margin: 0 auto 8px;
+            padding: 16px 26px;
+            border: 1px solid rgba(230, 199, 120, 0.3);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.10);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .player-area.active-turn .pile-section {
+            border-color: #e6c778;
+            box-shadow: 0 0 12px rgba(230, 199, 120, 0.35);
+        }
+
+        .pile-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pile-row-combined {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .pile-divider {
+            width: 1px;
+            align-self: stretch;
+            background: rgba(230, 199, 120, 0.3);
+        }
+
+
+        /*-------------- GAME CONTROL --------------*/
+        .game-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            width: max-content;
+            max-width: 100%;
+            z-index: 30;
+        }
+
+        .game-button {
+            padding: 12px 24px;
+            border: 1px solid #e6c778;
+            border-radius: 25px;
+            background: #e6c778;
+            color: #17392a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease,
+            transform 0.2s ease;
+        }
+
+        .game-button:hover {
+            background: #f5dfa0;
+            transform: translateY(-2px);
+        }
+
+        .game-button.secondary {
+            background: transparent;
+            color: #fff8e7;
+            border-color: rgba(255, 248, 231, 0.6);
+        }
+
+        .game-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+
+
+</head>
+<body>
+
+<section class="login-screen" id="login-screen">
+
+    <!-- Step 1: Enter the shared password -->
+    <form class="login-box" id="login-form">
+        <h1 class="login-title">SKIP-BO</h1>
+        <p class="login-description">Passwort eingeben</p>
+
+        <input
+                autocomplete="current-password"
+                class="login-input"
+                id="access-password"
+                placeholder="Shared password"
+                required
+                type="password"
+        >
+        <p class="login-error" hidden id="login-error" role="alert"></p>
+
+        <button class="login-button" id="login-button" type="submit">
+            Weiter
+        </button>
+    </form>
+
+    <!-- Step 2: Create or join a game -->
+    <div class="login-box" hidden id="room-selection">
+        <h1 class="login-title">SKIP-BO</h1>
+        <p class="login-description">Erstelle ein neues Spiel oder einem bestehendem Spiel beitreten</p>
+
+        <button class="login-button" id="create-game-button" type="button">
+            Spiel erstellen
+        </button>
+
+        <p class="login-description">Oder Spielcode eingeben:</p>
+
+        <form id="join-game-form">
+            <input
+                    class="login-input"
+                    id="game-code-input"
+                    maxlength="15"
+                    placeholder="Gamecode"
+                    required
+                    type="text"
+            >
+
+            <button class="login-button" id="join-game-button" type="submit">
+                Spiel beitreten
+            </button>
+        </form>
+
+        <p class="login-error" hidden id="room-error" role="alert"></p>
+    </div>
+
+</section>
+
+<div hidden id="game-screen">
+    <header class="game-header">
+        <div>
+            <h1 class="game-title">SKIP-BO</h1>
+            <p class="game-subtitle">Das verrückte Kartenspiel</p>
+        </div>
+
+        <div class="game-status" hidden id="turn-indicator">
+            Current turn: Player 1
+        </div>
+
+        <div class="game-over-banner" hidden id="game-over-banner"></div>
+
+        <button class="game-button" id="new-game-button" type="button">
+            Neues Spiel starten
+        </button>
+    </header>
+
+    <main class="game-table">
+        <section class="player-area" id="opponent-area">
+            <div class="pile-section">
+                <div class="pile-row-combined">
+                    <div class="pile-row" id="opponent-discard-piles">
+
+                    </div>
+
+                    <div class="pile-divider"></div>
+
+                    <div class="pile small" id="opponent-stock-pile">
+                        <span class="pile-label">Aufnahmestapel</span>
+                        <img alt="Opponent stock pile" src="./assets/cards/skip-bo-rueckseite.svg">
+                        <span class="pile-count" id="opponent-stock-count"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-middle">
+            <div class="build-piles-row">
+                <div class="build-piles" id="build-piles">
+
+                </div>
+
+                <div class="pile center-draw-pile">
+                    <span class="pile-label">Nachziehstapel</span>
+                    <img
+                            alt="Draw pile"
+                            id="draw-pile-image"
+                            src="./assets/cards/skip-bo-rueckseite.svg"
+                    >
+                    <span class="pile-count" id="draw-pile-count"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="player-area" id="own-area">
+            <div class="pile-section">
+                <div class="pile-row-combined">
+                    <div class="pile-row" id="own-discard-piles">
+
+                    </div>
+
+                    <div class="pile-divider"></div>
+
+                    <div class="pile small clickable" id="own-stock-pile">
+                        <span class="pile-label">Aufnahmestapel</span>
+                        <img alt="Your stock pile" src="./assets/cards/skip-bo-rueckseite.svg">
+                        <span class="pile-count" id="own-stock-count"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hand-row">
+                <div class="hand-area">
+                    <div class="card-hand" id="card-container">
+
+
+                        <!-- JAVA SCRIPT -->
+                        <!-- Sollte man CSS in eine extra Datei schreiben, anstatt in die HTML? -->
+
+
+                    </div>
+                    <div class="game-controls">
+                        <button class="game-button" id="play-button" type="button">
+                            Karte spielen
+                        </button>
+
+                        <button class="game-button secondary" id="discard-button" type="button">
+                            Zug beenden
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/main.js" type="module"></script>
+</body>
+</html>
