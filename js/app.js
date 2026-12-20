@@ -1,6 +1,6 @@
 const API_BASE_URL = window.location.hostname === "localhost"
     ? "http://localhost:8080"
-    : "https://skipbo.onrender.com/"
+    : "https://skipbo.onrender.com"
 
 let authorizationHeader = null;
 let gameCode = null;
